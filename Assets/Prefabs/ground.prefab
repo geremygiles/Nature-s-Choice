@@ -103,3 +103,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd80655a9a5537444a55657bed3442dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  materials:
+  - {fileID: 2100000, guid: d73456bcdd3fb264daede8b1ecde6cd8, type: 2}
+  - {fileID: 2100000, guid: 25e838cd6de22704588cdf23770cf9f5, type: 2}
+  - {fileID: 2100000, guid: 371a279f1be26964abdb186b8d9761bb, type: 2}
+  tileType: 0
