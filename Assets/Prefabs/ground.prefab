@@ -12,7 +12,8 @@ GameObject:
   - component: {fileID: 335107282304690679}
   - component: {fileID: 1055576723330223302}
   - component: {fileID: 3020980299332270932}
-  m_Layer: 0
+  - component: {fileID: 7987878657399640710}
+  m_Layer: 3
   m_Name: ground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -108,3 +109,28 @@ MonoBehaviour:
   - {fileID: 2100000, guid: 25e838cd6de22704588cdf23770cf9f5, type: 2}
   - {fileID: 2100000, guid: 371a279f1be26964abdb186b8d9761bb, type: 2}
   tileType: 0
+  tileManager: {fileID: 0}
+  myTile: {fileID: 0}
+  myLoc: {x: 0, y: 0, z: 0}
+  surroundingTiles: []
+--- !u!65 &7987878657399640710
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1023128877866842159}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.7320509, y: 1, z: 1.9451164}
+  m_Center: {x: 0, y: 0, z: 0}
