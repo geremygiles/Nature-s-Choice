@@ -2549,10 +2549,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: ground
       objectReference: {fileID: 0}
-    - target: {fileID: 3020980299332270932, guid: 88afa2b9ae7962e468ce7203b2723445, type: 3}
-      propertyPath: tileType
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7659468803715040014, guid: 88afa2b9ae7962e468ce7203b2723445, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.68
@@ -7471,10 +7467,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8d4b4bc42a7fb6645845a115d8c80934, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  tickTime: 3
+  tickTime: 0.5
+  waterOdds: 0.1
   TileUpdate:
     m_PersistentCalls:
       m_Calls: []
+  tilemap: {fileID: 0}
 --- !u!4 &767331132
 Transform:
   m_ObjectHideFlags: 0
@@ -12504,7 +12502,7 @@ TilemapRenderer:
   m_ChunkCullingBounds: {x: 0, y: 0, z: 0}
   m_MaxChunkCount: 16
   m_MaxFrameAge: 16
-  m_SortOrder: 0
+  m_SortOrder: 2
   m_Mode: 0
   m_DetectChunkCullingBounds: 0
 --- !u!1839735485 &1214177852
@@ -20244,10 +20242,6 @@ PrefabInstance:
     - target: {fileID: 1023128877866842159, guid: 88afa2b9ae7962e468ce7203b2723445, type: 3}
       propertyPath: m_Name
       value: ground
-      objectReference: {fileID: 0}
-    - target: {fileID: 3020980299332270932, guid: 88afa2b9ae7962e468ce7203b2723445, type: 3}
-      propertyPath: tileType
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7659468803715040014, guid: 88afa2b9ae7962e468ce7203b2723445, type: 3}
       propertyPath: m_LocalPosition.x
