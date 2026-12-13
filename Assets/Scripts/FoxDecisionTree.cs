@@ -6,10 +6,11 @@ using UnityEngine.AI;
 
 public class FoxDecisionTree : MonoBehaviour
 {
+    [SerializeField] private GameObject foxPrefab;
     [SerializeField] float tickTime = 3f;
     float ticker = 0f;
 
-    [SerializeField] int hungryTime = 10;
+    [SerializeField] int hungryTime = 45;
     [SerializeField] int currentHungry = 0;
     [SerializeField] bool hungry = false;
 
@@ -19,6 +20,9 @@ public class FoxDecisionTree : MonoBehaviour
 
     [SerializeField] bool chasing = false;
     [SerializeField] bool wandering = false;
+    [SerializeField] int replicateTime = 60;
+    [SerializeField] int currentReplicate = 0;
+    [SerializeField] bool canReplicate = false;
     private GameObject currentTarget;
 
     [SerializeField] private const float MOVE_SPEED = 1f;
@@ -66,13 +70,13 @@ public class FoxDecisionTree : MonoBehaviour
 
     private void UpdateStates()
     {
-        // Update tired
-        //currentTired++;
-        //if (currentTired > tiredTime)
-        //{
-        //    tired = true;
-        //    currentTired = 0;
-        //}
+        // Update can replicate
+        currentReplicate++;
+        if (currentReplicate > replicateTime)
+        {
+            canReplicate = true;
+            currentReplicate = 0;
+        }
 
         // Update hungry
         currentHungry++;
@@ -94,6 +98,9 @@ public class FoxDecisionTree : MonoBehaviour
             currentTarget = null;
             wandering = false;
         }
+
+        
+
     }
 
     public Collider[] GetCollidersInsideTrigger(LayerMask targetLayers)
@@ -124,16 +131,20 @@ public class FoxDecisionTree : MonoBehaviour
             // Wander for target
             StartWander();
         }
-        else if (wandering)
+        else if (canReplicate && !hungry)
         {
-
+            canReplicate = false;
+            Instantiate(foxPrefab, transform.position, Quaternion.identity);
+        }
+        else if (!wandering)
+        {
+            currentTarget = den;
         }
         //else if (tired)
         //{
             // Return to den
         //    currentTarget = den;
         //}
-        else currentTarget = den;
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -166,6 +177,7 @@ public class FoxDecisionTree : MonoBehaviour
         if (other.gameObject.CompareTag("fox den"))
         {
             Show();
+            canReplicate = false;
         }
     }
 

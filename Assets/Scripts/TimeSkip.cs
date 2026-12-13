@@ -15,6 +15,6 @@ public class TimeSkip : MonoBehaviour
         if (Keyboard.current.spaceKey.isPressed) Time.timeScale = 1;
 
         if (Keyboard.current.wKey.wasPressedThisFrame) Time.timeScale++;
-        else if (Keyboard.current.wKey.wasPressedThisFrame) Time.timeScale--;
+        else if (Keyboard.current.sKey.wasPressedThisFrame) Time.timeScale--;
     }
 }

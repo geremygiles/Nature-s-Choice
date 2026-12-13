@@ -22767,6 +22767,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Fox
       objectReference: {fileID: 0}
+    - target: {fileID: 4006521079525780528, guid: 47f5267346e7ff7488e38a329aa82f33, type: 3}
+      propertyPath: replicateTime
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 6727029205757310142, guid: 47f5267346e7ff7488e38a329aa82f33, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

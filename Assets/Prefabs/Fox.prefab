@@ -612,12 +612,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86146f257e2d90a46b102246bb829271, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoxDecisionTree
+  foxPrefab: {fileID: 2409539023108894545}
   tickTime: 3
-  hungryTime: 45
+  hungryTime: 60
   currentHungry: 0
   hungry: 0
   chasing: 0
   wandering: 0
+  replicateTime: 70
+  currentReplicate: 0
+  canReplicate: 0
   rabbitMask:
     serializedVersion: 2
     m_Bits: 64
