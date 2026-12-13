@@ -12,6 +12,9 @@ public class RabbitStateMachine : MonoBehaviour
     [SerializeField] Tile myTile;
     [SerializeField] private RabbitState state;
 
+    [SerializeField] private LayerMask groundMask;
+    [SerializeField] private LayerMask rabbitMask;
+
     private SphereCollider sphereTrigger;
 
     private const float EAT_TIME = 5f;
@@ -80,11 +83,11 @@ public class RabbitStateMachine : MonoBehaviour
         // Find all grass in radius
         List<Collider> colliders = new List<Collider>();
 
-        colliders.AddRange(GetCollidersInsideTrigger(LayerMask.NameToLayer("ground")));
+        colliders.AddRange(GetCollidersInsideTrigger(groundMask));
 
         // Choose a random one and set destination
         GameObject target = null;
-        while (target == null || colliders.Count > 0)
+        while (target == null && colliders.Count > 0)
         {
             int index = Random.Range(0, colliders.Count);
             target = colliders[index].gameObject;
@@ -208,12 +211,8 @@ public class RabbitStateMachine : MonoBehaviour
     {
         // Convert local center to world space and apply object scale
         Vector3 worldCenter = sphereTrigger.transform.TransformPoint(sphereTrigger.center);
-        float maxScale = Mathf.Max(
-            sphereTrigger.transform.lossyScale.x,
-            sphereTrigger.transform.lossyScale.y,
-            sphereTrigger.transform.lossyScale.z
-        );
-        float worldRadius = sphereTrigger.radius * maxScale;
+        
+        float worldRadius = sphereTrigger.radius * transform.localScale.x;
 
         // QueryTriggerInteraction.Collide includes other triggers; use Ignore to skip them
         return Physics.OverlapSphere(worldCenter, worldRadius, targetLayers, QueryTriggerInteraction.Ignore);

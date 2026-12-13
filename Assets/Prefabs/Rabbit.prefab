@@ -599,6 +599,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   myTileLoc: {x: 0, y: 0, z: 0}
   myTile: {fileID: 0}
+  state: 0
+  groundMask:
+    serializedVersion: 2
+    m_Bits: 8
+  rabbitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!195 &8559095673458071684
 NavMeshAgent:
   m_ObjectHideFlags: 0
