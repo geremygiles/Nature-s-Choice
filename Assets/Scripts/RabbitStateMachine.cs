@@ -1,3 +1,4 @@
+using Mono.Cecil.Cil;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -18,6 +19,8 @@ public class RabbitStateMachine : MonoBehaviour
     [SerializeField] private LayerMask rabbitMask;
 
     private SphereCollider sphereTrigger;
+
+    private int hunger = 10;
 
     private const float EAT_TIME = 5f;
 
@@ -58,7 +61,9 @@ public class RabbitStateMachine : MonoBehaviour
     private IEnumerator ChangeState(RabbitState newState)
     {
         // Wait a few seconds
-        yield return new WaitForSeconds(WAIT_TIME);
+        yield return new WaitForSeconds(WAIT_TIME / Time.timeScale);
+
+        hunger++;
 
         state = newState;
 
@@ -150,7 +155,13 @@ public class RabbitStateMachine : MonoBehaviour
     {
         yield return new WaitForSeconds(EAT_TIME);
 
-        myTile.Type = TileType.Ground;
+        if (myTile != null && myTile.Type == TileType.Grass)
+        {
+            myTile.Type = TileType.Ground;
+
+            hunger = 0;
+        }
+        
 
         StartCoroutine(ChangeState(RabbitState.Wander));
     }
@@ -198,6 +209,8 @@ public class RabbitStateMachine : MonoBehaviour
         // When arrive, spawn another rabbit
         Instantiate(rabbitPrefab, transform.position, Quaternion.identity);
 
+        hunger = 5;
+
         StartCoroutine(ChangeState(RabbitState.Wander));
     }
 
@@ -207,7 +220,6 @@ public class RabbitStateMachine : MonoBehaviour
 
     private void StartWander()
     {
-        Debug.Log("starting wander!");
         // Choose a random destination
         float x = Random.Range(-TileManager.TILE_MAP_WIDTH, TileManager.TILE_MAP_WIDTH);
         float z = Random.Range(-TileManager.TILE_MAP_HEIGHT, 0);
@@ -219,25 +231,13 @@ public class RabbitStateMachine : MonoBehaviour
 
     private void EndWander()
     {
-        Debug.Log("Done wandering!");
         // Unsubscribe from event
         rabbitMovement.ArrivedAtDestination.RemoveListener(EndWander);
 
         // Either try to eat, replicate, or wander
-        int decision = Random.Range(0, 3);
-
-        switch (decision)
-        {
-            case 0: // Wander
-                StartCoroutine(ChangeState(RabbitState.Wander)); 
-                break;
-            case 1: // Seek food
-                StartCoroutine(ChangeState(RabbitState.SeekFood));
-                break;
-            case 2: // Replicate
-                StartCoroutine(ChangeState(RabbitState.Replicating));
-                break;
-        }
+        if (hunger >= 7) StartCoroutine(ChangeState(RabbitState.SeekFood));
+        else if (hunger <= 3) StartCoroutine(ChangeState(RabbitState.Replicating));
+        else StartCoroutine(ChangeState(RabbitState.Wander));
     }
 
     #endregion

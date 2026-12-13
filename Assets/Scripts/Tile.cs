@@ -103,7 +103,7 @@ public class Tile : MonoBehaviour
                 }
 
                 // randomly turn to grass
-                if (Random.Range(0, (int)(1 / (tileManager.waterOdds / 250))) == 0) tileType = TileType.Grass;
+                if (Random.Range(0, (int)(1 / (tileManager.waterOdds / 200))) == 0) tileType = TileType.Grass;
 
 
                 break;

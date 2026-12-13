@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2743450533343277943}
   - component: {fileID: 6685518564758029636}
   - component: {fileID: 2594761067201740045}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -99,7 +99,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5922494399739615449}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Mice_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -132,7 +132,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7936559597187803875}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: LegL2_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -166,7 +166,7 @@ GameObject:
   - component: {fileID: 3045516011081535164}
   - component: {fileID: 7812771699986009185}
   - component: {fileID: 1465409721665478712}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_13
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -254,7 +254,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4881213431992330675}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: UHO_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -286,7 +286,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3062200465162211942}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: LegR2_7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -318,7 +318,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8168747056246344841}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Hvost_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -352,7 +352,7 @@ GameObject:
   - component: {fileID: 1911351495562772148}
   - component: {fileID: 759712283386784300}
   - component: {fileID: 5119007240884703293}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -440,7 +440,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1024923120013686322}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: GLTF_SceneRootNode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -485,9 +485,10 @@ GameObject:
   - component: {fileID: 1408240727294359537}
   - component: {fileID: 2194220657305451606}
   - component: {fileID: 4492394913391749338}
-  m_Layer: 6
+  - component: {fileID: 4006521079525780528}
+  m_Layer: 7
   m_Name: Fox
-  m_TagString: rabbit
+  m_TagString: fox
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -521,7 +522,7 @@ BoxCollider:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 0
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
@@ -538,7 +539,7 @@ Rigidbody:
   m_GameObject: {fileID: 2409539023108894545}
   serializedVersion: 5
   m_Mass: 1
-  m_LinearDamping: 0
+  m_LinearDamping: 1
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
   m_InertiaTensor: {x: 1, y: 1, z: 1}
@@ -551,7 +552,7 @@ Rigidbody:
     m_Bits: 0
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
-  m_UseGravity: 1
+  m_UseGravity: 0
   m_IsKinematic: 0
   m_Interpolate: 0
   m_Constraints: 0
@@ -565,7 +566,7 @@ NavMeshAgent:
   m_GameObject: {fileID: 2409539023108894545}
   m_Enabled: 1
   m_AgentTypeID: 0
-  m_Radius: 0.31
+  m_Radius: 6.7
   m_Speed: 3.5
   m_Acceleration: 8
   avoidancePriority: 50
@@ -574,8 +575,8 @@ NavMeshAgent:
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
-  m_Height: 0.96
-  m_BaseOffset: 0
+  m_Height: 10.6
+  m_BaseOffset: 7.44
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 0
 --- !u!135 &4492394913391749338
@@ -599,6 +600,27 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 46.4
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &4006521079525780528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2409539023108894545}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86146f257e2d90a46b102246bb829271, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FoxDecisionTree
+  tickTime: 3
+  hungryTime: 45
+  currentHungry: 0
+  hungry: 0
+  chasing: 0
+  wandering: 0
+  rabbitMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &3147431030276390700
 GameObject:
   m_ObjectHideFlags: 0
@@ -610,7 +632,7 @@ GameObject:
   - component: {fileID: 1039367191496874902}
   - component: {fileID: 8388523226032527312}
   - component: {fileID: 8059647483443571113}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_15
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -700,7 +722,7 @@ GameObject:
   - component: {fileID: 1356146836902771537}
   - component: {fileID: 8297252962128083244}
   - component: {fileID: 4170789511650081768}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -790,7 +812,7 @@ GameObject:
   - component: {fileID: 4595767176574685401}
   - component: {fileID: 7731392512778134419}
   - component: {fileID: 1408906259779116791}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_21
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -880,7 +902,7 @@ GameObject:
   - component: {fileID: 2819981768750185124}
   - component: {fileID: 7166567862961478687}
   - component: {fileID: 7002606430028000361}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_25
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -968,7 +990,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3111001561447807144}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: root
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1000,7 +1022,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2015048151545943928}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Fox_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1032,7 +1054,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7749508544749744954}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: UHO2_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1066,7 +1088,7 @@ GameObject:
   - component: {fileID: 6399659943562218327}
   - component: {fileID: 322227106304194729}
   - component: {fileID: 5299800246191361643}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_11
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1156,7 +1178,7 @@ GameObject:
   - component: {fileID: 3671513675323495528}
   - component: {fileID: 835396636109873761}
   - component: {fileID: 5840282337691423114}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_23
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1246,7 +1268,7 @@ GameObject:
   - component: {fileID: 4920419833227606046}
   - component: {fileID: 4093293078306242703}
   - component: {fileID: 1474440131333933156}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1336,7 +1358,7 @@ GameObject:
   - component: {fileID: 6458368638079683179}
   - component: {fileID: 3425531644973492895}
   - component: {fileID: 2134071175723265959}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_19
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1426,7 +1448,7 @@ GameObject:
   - component: {fileID: 3423701170909058474}
   - component: {fileID: 7066669340337558206}
   - component: {fileID: 5454361238923556540}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1514,7 +1536,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2683196062461967414}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: LegR1_9
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1548,7 +1570,7 @@ GameObject:
   - component: {fileID: 2411230457666673008}
   - component: {fileID: 2962018829201698944}
   - component: {fileID: 1601924330605751966}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Object_17
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1636,7 +1658,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5425527158351189705}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Head_0
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1670,7 +1692,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2006576516997000671}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: LegL1_8
   m_TagString: Untagged
   m_Icon: {fileID: 0}

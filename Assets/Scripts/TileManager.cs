@@ -37,12 +37,12 @@ public class TileManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        ticker += Time.deltaTime;
+        ticker += Time.deltaTime * Time.timeScale;
 
         if (ticker > tickTime)
         {
             ticker = 0f;
-
+            Debug.Log("Invoking");
             TileUpdate?.Invoke();
         }
     }

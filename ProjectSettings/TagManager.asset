@@ -9,6 +9,7 @@ TagManager:
   - fox
   - wolf
   - mountain lion
+  - fox den
   layers:
   - Default
   - TransparentFX
@@ -17,8 +18,8 @@ TagManager:
   - Water
   - UI
   - rabbit
-  - 
-  - 
+  - fox
+  - fox den
   - 
   - 
   - 
