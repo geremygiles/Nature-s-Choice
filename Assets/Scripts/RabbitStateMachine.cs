@@ -7,6 +7,8 @@ public class RabbitStateMachine : MonoBehaviour
 {
     private RabbitMovement rabbitMovement;
 
+    [SerializeField] GameObject rabbitPrefab;
+
     private TileManager tileManager;
     [SerializeField] Vector3Int myTileLoc;
     [SerializeField] Tile myTile;
@@ -160,15 +162,43 @@ public class RabbitStateMachine : MonoBehaviour
     private void StartReplicating()
     {
         // Find all partner in radius
+        List<Collider> colliders = new List<Collider>();
+
+        colliders.AddRange(GetCollidersInsideTrigger(rabbitMask));
 
         // Choose a random one and set destination
+        GameObject target = null;
+        while (target == null && colliders.Count > 0)
+        {
+            int index = Random.Range(0, colliders.Count);
+            target = colliders[index].gameObject;
+            if (!target.gameObject.CompareTag("rabbit") || target.gameObject == gameObject)
+            {
+                colliders.RemoveAt(index);
+                target = null;
+            }
+        }
+        if (target != null)
+        {
+            rabbitMovement.SetTarget(target);
+            rabbitMovement.ArrivedAtDestination.AddListener(EndReplicating);
+        }
 
         // If none, start wander
+        else
+        {
+            StartCoroutine(ChangeState(RabbitState.Wander));
+        }
     }
 
-    private void Replicating()
+    private void EndReplicating()
     {
-        // If arrive, start Replicating Coroutine
+        rabbitMovement.ArrivedAtDestination.RemoveListener(EndReplicating);
+
+        // When arrive, spawn another rabbit
+        Instantiate(rabbitPrefab, transform.position, Quaternion.identity);
+
+        StartCoroutine(ChangeState(RabbitState.Wander));
     }
 
     #endregion
@@ -194,7 +224,7 @@ public class RabbitStateMachine : MonoBehaviour
         rabbitMovement.ArrivedAtDestination.RemoveListener(EndWander);
 
         // Either try to eat, replicate, or wander
-        int decision = Random.Range(0, 2);
+        int decision = Random.Range(0, 3);
 
         switch (decision)
         {
