@@ -18,6 +18,10 @@ public class TileManager : MonoBehaviour
 
     public Tilemap tilemap;
 
+    public const float TILE_MAP_WIDTH = 1.75f;
+
+    public const float TILE_MAP_HEIGHT = 2.15f;
+
     private void OnEnable()
     {
         allTiles = FindObjectsByType<Tile>();

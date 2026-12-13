@@ -3,7 +3,12 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - tile
+  - rabbit
+  - fox
+  - wolf
+  - mountain lion
   layers:
   - Default
   - TransparentFX
