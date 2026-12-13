@@ -23381,8 +23381,79 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5755252408431076786, guid: b6ec45dd39f439546b72cc378f007758, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8771513418879778192}
+    - targetCorrespondingSourceObject: {fileID: 5755252408431076786, guid: b6ec45dd39f439546b72cc378f007758, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8771513418879778198}
   m_SourcePrefab: {fileID: 100100000, guid: b6ec45dd39f439546b72cc378f007758, type: 3}
+--- !u!1 &8771513418879778191 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5755252408431076786, guid: b6ec45dd39f439546b72cc378f007758, type: 3}
+  m_PrefabInstance: {fileID: 8771513418879778190}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8771513418879778192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8771513418879778191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
+  m_Graph: {fileID: -8837841357395926431, guid: 4f8b710bb9d8ee541a7052e5b1c949f7, type: 2}
+  m_BlackboardVariableOverridesList:
+  - rid: 4068699112974582145
+  - rid: 4068699114091315320
+  - rid: 4068699114091315321
+  m_OriginalGraph: {fileID: -8837841357395926431, guid: 4f8b710bb9d8ee541a7052e5b1c949f7, type: 2}
+  m_IsInitialised: 0
+  m_IsStarted: 0
+  references:
+    version: 2
+    RefIds:
+    - rid: 4068699112974582145
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 1
+          m_Value1: 0
+        Name: Self
+        m_Value: {fileID: 8771513418879778191}
+    - rid: 4068699114091315320
+      type: {class: 'BlackboardVariable`1[[HungerManager, Assembly-CSharp]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 6061220916468979549
+          m_Value1: 4554580084275542828
+        Name: Hunger Manager
+        m_Value: {fileID: 8771513418879778198}
+    - rid: 4068699114091315321
+      type: {class: 'BlackboardVariable`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: Unity.Behavior, asm: Unity.Behavior}
+      data:
+        GUID:
+          m_Value0: 12586651521814225246
+          m_Value1: 1032661186975027103
+        Name: Den
+        m_Value: {fileID: 1632428463}
+--- !u!114 &8771513418879778198
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8771513418879778191}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39fa5bfc46947284b89b8deb1bd353ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  hungerLevel: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
