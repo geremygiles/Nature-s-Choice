@@ -44,8 +44,9 @@ public class RabbitMovement : MonoBehaviour
         if (agent.remainingDistance <= agent.stoppingDistance && !agent.pathPending) // arrived
         {
             currentTarget = null;
+            currentDestination = Vector3.zero;
             ArrivedAtDestination?.Invoke();
-            //ArrivedAtDestination?.RemoveAllListeners();
+            ArrivedAtDestination?.RemoveAllListeners();
         }
 
     }

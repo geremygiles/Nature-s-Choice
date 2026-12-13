@@ -29,6 +29,7 @@ public class RabbitStateMachine : MonoBehaviour
     {
         rabbitMovement = GetComponent<RabbitMovement>();
         sphereTrigger = GetComponent<SphereCollider>();
+        tileManager = FindAnyObjectByType<TileManager>();
 
         StartCoroutine(ChangeState(RabbitState.Wander));
     }
@@ -112,6 +113,8 @@ public class RabbitStateMachine : MonoBehaviour
 
     private void EndSeekFood()
     {
+        rabbitMovement.ArrivedAtDestination.RemoveListener(EndSeekFood);
+
         // Save current tile
         myTileLoc = tileManager.tilemap.WorldToCell(transform.position);
         tileManager.tileLookup.TryGetValue(myTileLoc, out myTile);
@@ -122,6 +125,8 @@ public class RabbitStateMachine : MonoBehaviour
             StartCoroutine(ChangeState(RabbitState.Eating));
         }
         else Debug.LogError("Failed to get tile");
+
+        
     }
 
     #endregion
@@ -207,12 +212,31 @@ public class RabbitStateMachine : MonoBehaviour
 
     #endregion
 
+    private void OnDrawGizmosSelected()
+    {
+        if (sphereTrigger == null) return;
+
+        Gizmos.color = Color.yellow;
+        Vector3 worldCenter = sphereTrigger.transform.TransformPoint(sphereTrigger.center);
+        float maxScale = Mathf.Max(
+            sphereTrigger.transform.lossyScale.x,
+            sphereTrigger.transform.lossyScale.y,
+            sphereTrigger.transform.lossyScale.z
+        );
+        Gizmos.DrawWireSphere(worldCenter, sphereTrigger.radius * maxScale);
+    }
+
     public Collider[] GetCollidersInsideTrigger(LayerMask targetLayers)
     {
         // Convert local center to world space and apply object scale
         Vector3 worldCenter = sphereTrigger.transform.TransformPoint(sphereTrigger.center);
-        
-        float worldRadius = sphereTrigger.radius * transform.localScale.x;
+        float maxScale = Mathf.Max(
+        sphereTrigger.transform.lossyScale.x,
+        sphereTrigger.transform.lossyScale.y,
+        sphereTrigger.transform.lossyScale.z
+        );
+
+        float worldRadius = sphereTrigger.radius * maxScale;
 
         // QueryTriggerInteraction.Collide includes other triggers; use Ignore to skip them
         return Physics.OverlapSphere(worldCenter, worldRadius, targetLayers, QueryTriggerInteraction.Ignore);
