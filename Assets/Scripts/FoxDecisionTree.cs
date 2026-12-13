@@ -10,6 +10,7 @@ public class FoxDecisionTree : MonoBehaviour
     [SerializeField] float tickTime = 3f;
     float ticker = 0f;
 
+    [SerializeField] int maxHungryTime = 75;
     [SerializeField] int hungryTime = 45;
     [SerializeField] int currentHungry = 0;
     [SerializeField] bool hungry = false;
@@ -50,6 +51,11 @@ public class FoxDecisionTree : MonoBehaviour
         agent.speed = MOVE_SPEED;
 
         den = GameObject.FindGameObjectWithTag("fox den");
+
+        currentHungry = 0;
+        hungry = false;
+        currentReplicate = 0;
+        canReplicate = false;
     }
 
     // Update is called once per frame
@@ -62,6 +68,8 @@ public class FoxDecisionTree : MonoBehaviour
             ticker = 0f;
             UpdateStates();
             MakeDecision();
+
+            hungryTime = maxHungryTime - FindObjectsByType<RabbitStateMachine>().Length;
         }
 
         if (currentTarget != null && !wandering) agent.destination = currentTarget.transform.position;
@@ -134,7 +142,7 @@ public class FoxDecisionTree : MonoBehaviour
         else if (canReplicate && !hungry)
         {
             canReplicate = false;
-            Instantiate(foxPrefab, transform.position, Quaternion.identity);
+            if (Random.Range(0, 2) == 1) Instantiate(foxPrefab, transform.position, Quaternion.identity);
         }
         else if (!wandering)
         {

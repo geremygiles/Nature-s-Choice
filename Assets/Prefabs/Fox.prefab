@@ -614,7 +614,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FoxDecisionTree
   foxPrefab: {fileID: 2409539023108894545}
   tickTime: 3
-  hungryTime: 60
+  hungryTime: 59
   currentHungry: 0
   hungry: 0
   chasing: 0

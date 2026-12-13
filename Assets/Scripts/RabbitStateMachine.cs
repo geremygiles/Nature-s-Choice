@@ -236,7 +236,7 @@ public class RabbitStateMachine : MonoBehaviour
 
         // Either try to eat, replicate, or wander
         if (hunger >= 7) StartCoroutine(ChangeState(RabbitState.SeekFood));
-        else if (hunger <= 2) StartCoroutine(ChangeState(RabbitState.Replicating));
+        else if (hunger <= 3) StartCoroutine(ChangeState(RabbitState.Replicating));
         else StartCoroutine(ChangeState(RabbitState.Wander));
     }
 
