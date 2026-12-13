@@ -22465,10 +22465,6 @@ PrefabInstance:
       propertyPath: m_TagString
       value: rabbit
       objectReference: {fileID: 0}
-    - target: {fileID: 8559095673458071684, guid: 1198cbed3a014ac4d81f0ef1aff671d8, type: 3}
-      propertyPath: m_StoppingDistance
-      value: 0.1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

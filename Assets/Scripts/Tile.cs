@@ -15,6 +15,12 @@ public class Tile : MonoBehaviour
 
     [SerializeField] TileType tileType;
 
+    public TileType Type
+    {
+        get { return tileType; }
+        set { tileType = value; }
+    }
+
     [SerializeField] TileManager tileManager;
 
     [SerializeField] Tile myTile;
@@ -122,7 +128,7 @@ public class Tile : MonoBehaviour
 
 }
 
-enum TileType
+public enum TileType
 {
     Ground,
     Water,

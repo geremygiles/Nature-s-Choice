@@ -1,13 +1,18 @@
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class RabbitStateMachine : MonoBehaviour
 {
     private RabbitMovement rabbitMovement;
 
     private TileManager tileManager;
-    [SerializeField] Vector3Int myTile;
-    private RabbitState state;
+    [SerializeField] Vector3Int myTileLoc;
+    [SerializeField] Tile myTile;
+    [SerializeField] private RabbitState state;
+
+    private SphereCollider sphereTrigger;
 
     private const float EAT_TIME = 5f;
 
@@ -20,26 +25,28 @@ public class RabbitStateMachine : MonoBehaviour
     void Start()
     {
         rabbitMovement = GetComponent<RabbitMovement>();
+        sphereTrigger = GetComponent<SphereCollider>();
+
         StartCoroutine(ChangeState(RabbitState.Wander));
     }
 
     // Update is called once per frame
     void Update()
     {
-        switch (state)
-        {
-            case RabbitState.SeekFood:
-                SeekFood();
-                break;
-            case RabbitState.Eating:
-                Eating();
-                break;
-            case RabbitState.Replicating:
-                Replicating();
-                break;
-            case RabbitState.Wander:
-                break;
-        }
+        //switch (state)
+        //{
+        //    case RabbitState.SeekFood:
+        //        SeekFood();
+        //        break;
+        //    case RabbitState.Eating:
+        //        Eating();
+        //        break;
+        //    case RabbitState.Replicating:
+        //        Replicating();
+        //        break;
+        //    case RabbitState.Wander:
+        //        break;
+        //}
     }
 
     private IEnumerator ChangeState(RabbitState newState)
@@ -71,17 +78,47 @@ public class RabbitStateMachine : MonoBehaviour
     private void StartSeekFood()
     {
         // Find all grass in radius
-        
+        List<Collider> colliders = new List<Collider>();
+
+        colliders.AddRange(GetCollidersInsideTrigger(LayerMask.NameToLayer("ground")));
+
         // Choose a random one and set destination
+        GameObject target = null;
+        while (target == null || colliders.Count > 0)
+        {
+            int index = Random.Range(0, colliders.Count);
+            target = colliders[index].gameObject;
+            if (target.GetComponent<Tile>().Type != TileType.Grass)
+            {
+                colliders.RemoveAt(index);
+                target = null;
+            }
+        }
+        if (target != null)
+        {
+            rabbitMovement.SetTarget(target);
+            rabbitMovement.ArrivedAtDestination.AddListener(EndSeekFood);
+        }
 
         // If none, start wander
+        else
+        {
+            StartCoroutine(ChangeState(RabbitState.Wander));
+        }
     }
 
-    private void SeekFood()
+    private void EndSeekFood()
     {
-        // Move towards destination
+        // Save current tile
+        myTileLoc = tileManager.tilemap.WorldToCell(transform.position);
+        tileManager.tileLookup.TryGetValue(myTileLoc, out myTile);
 
-        // If arrive, start eating
+        if (myTile != null)
+        {
+            // start eating
+            StartCoroutine(ChangeState(RabbitState.Eating));
+        }
+        else Debug.LogError("Failed to get tile");
     }
 
     #endregion
@@ -91,6 +128,7 @@ public class RabbitStateMachine : MonoBehaviour
     private void StartEating()
     {
         // Start eating coroutine
+        StartCoroutine(WaitForEat());
     }
 
     private void Eating()
@@ -102,7 +140,9 @@ public class RabbitStateMachine : MonoBehaviour
     {
         yield return new WaitForSeconds(EAT_TIME);
 
-        ChangeState(RabbitState.Wander);
+        myTile.Type = TileType.Ground;
+
+        StartCoroutine(ChangeState(RabbitState.Wander));
     }
 
     #endregion
@@ -146,7 +186,7 @@ public class RabbitStateMachine : MonoBehaviour
         rabbitMovement.ArrivedAtDestination.RemoveListener(EndWander);
 
         // Either try to eat, replicate, or wander
-        int decision = Random.Range(0, 0);
+        int decision = Random.Range(0, 2);
 
         switch (decision)
         {
@@ -163,6 +203,21 @@ public class RabbitStateMachine : MonoBehaviour
     }
 
     #endregion
+
+    public Collider[] GetCollidersInsideTrigger(LayerMask targetLayers)
+    {
+        // Convert local center to world space and apply object scale
+        Vector3 worldCenter = sphereTrigger.transform.TransformPoint(sphereTrigger.center);
+        float maxScale = Mathf.Max(
+            sphereTrigger.transform.lossyScale.x,
+            sphereTrigger.transform.lossyScale.y,
+            sphereTrigger.transform.lossyScale.z
+        );
+        float worldRadius = sphereTrigger.radius * maxScale;
+
+        // QueryTriggerInteraction.Collide includes other triggers; use Ignore to skip them
+        return Physics.OverlapSphere(worldCenter, worldRadius, targetLayers, QueryTriggerInteraction.Ignore);
+    }
 
 }
 

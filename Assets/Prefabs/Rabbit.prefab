@@ -507,10 +507,13 @@ PrefabInstance:
       addedObject: {fileID: -1078558872043408569}
     - targetCorrespondingSourceObject: {fileID: -374112120786010823, guid: 26d0745af9afe7c4d8010ada3fbd0caa, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 8512282852654927958}
+    - targetCorrespondingSourceObject: {fileID: -374112120786010823, guid: 26d0745af9afe7c4d8010ada3fbd0caa, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 8559095673458071684}
     - targetCorrespondingSourceObject: {fileID: -374112120786010823, guid: 26d0745af9afe7c4d8010ada3fbd0caa, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 8512282852654927958}
+      addedObject: {fileID: 3796655025777873007}
   m_SourcePrefab: {fileID: 8686905464242370237, guid: 26d0745af9afe7c4d8010ada3fbd0caa, type: 3}
 --- !u!1 &6307541566766738242 stripped
 GameObject:
@@ -582,6 +585,20 @@ MonoBehaviour:
   ArrivedAtDestination:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8512282852654927958
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6307541566766738242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b8cf462483d30c45899a07d4c1fed81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  myTileLoc: {x: 0, y: 0, z: 0}
+  myTile: {fileID: 0}
 --- !u!195 &8559095673458071684
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -604,16 +621,24 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
---- !u!114 &8512282852654927958
-MonoBehaviour:
+--- !u!135 &3796655025777873007
+SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6307541566766738242}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
   m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b8cf462483d30c45899a07d4c1fed81, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  myTile: {x: 0, y: 0, z: 0}
+  serializedVersion: 3
+  m_Radius: 2.5
+  m_Center: {x: 0, y: 0, z: 0}
