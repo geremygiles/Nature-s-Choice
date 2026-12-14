@@ -12,6 +12,7 @@ TagManager:
   - fox den
   - wolf den
   - mountain lion den
+  - hidden
   layers:
   - Default
   - TransparentFX

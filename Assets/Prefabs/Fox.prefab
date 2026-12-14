@@ -614,12 +614,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FoxDecisionTree
   foxPrefab: {fileID: 2409539023108894545}
   tickTime: 3
+  maxHungryTime: 80
   hungryTime: 59
   currentHungry: 0
   hungry: 0
   chasing: 0
   wandering: 0
-  replicateTime: 70
+  replicateTime: 60
   currentReplicate: 0
   canReplicate: 0
   rabbitMask:

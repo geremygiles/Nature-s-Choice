@@ -174,7 +174,7 @@ public class FoxDecisionTree : MonoBehaviour
         if (other.gameObject.CompareTag("fox den"))
         {
             Hide();
-            gameObject.tag = "hidden fox";
+            gameObject.tag = "hidden";
             //tired = false;
             //currentTired = 0;
         }
