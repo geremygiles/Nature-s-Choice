@@ -1,9 +1,6 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.Tilemaps;
-using UnityEngine.WSA;
 
 [RequireComponent(typeof(MeshRenderer))]
 public class Tile : MonoBehaviour
